@@ -10,6 +10,7 @@
     return_content: yes
   register: ros_apt_source_api_response
   run_once: true
+  check_mode: false  # Read-only, and later tasks need the result in a preview
   
 - name: Set ROS APT source version
   set_fact:
@@ -35,6 +36,7 @@
   get_url:
     url: "{{ ros_apt_source_url }}/{{ ros_apt_source_version }}/ros2-apt-source_{{ ros_apt_source_version }}.{{ ansible_distribution_release }}_all.deb"
     dest: "/tmp/ros2-apt-source.deb"
+  check_mode: false  # The next task needs the file, even in a preview
 
 - name: Install ROS2 APT source package
   apt:
